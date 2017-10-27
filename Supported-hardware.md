@@ -43,6 +43,7 @@ HID iClass | | | X | | X |
 Mifare Classic | | | X | | X |
 Mifare DESFire | | | X | | X |
 Mifare DESFire EV1 | | | X | | X |
+Mifare DESFire EV2 | | | X | | X |
 Mifare SAM AV1 | | | X | | X |
 Mifare SAM AV2 | | | X | | X |
 Tag-It | | | X | | X |
