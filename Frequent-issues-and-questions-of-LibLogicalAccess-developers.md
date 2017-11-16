@@ -6,8 +6,10 @@
 Sure it does, but using OpenSSL add several legal constraint to your project. Import/Export regulation of several governments match complexly with OpenSSL features. Using TomCrypt DES implementation for chips only requiring DES encryption could allow you to distribute your product without OpenSSL in a few efforts (if you only use HID iClass chips for example).
 
 #### How to reinstall Smart Card service?
-In case you accidentally removed SCardSvr service or it is missing, you can restore it using following reg files
+In case you accidentally removed SCardSvr service or it is missing, you can restore it using following reg files:
+
 * Windows 7
+
 ```
 Windows Registry Editor Version 5.00
 
@@ -54,7 +56,9 @@ Windows Registry Editor Version 5.00
   00,00,00,00,00,05,20,00,00,00,20,02,00,00,01,02,00,00,00,00,00,05,20,00,00,\
   00,20,02,00,00
 ```
+
 * Windows 8, 8.1, 10
+
 ```
 Windows Registry Editor Version 5.00
 
@@ -117,5 +121,7 @@ Windows Registry Editor Version 5.00
   00,00
 "DataType0"=dword:00000002
 ```
+
 * Trigger Start
+
 If you're only missing the original triggers for SCardSvr service start, you can run the following command with administrator privileges: `sc triggerinfo SCardSvr start/device/50dd5230-ba8a-11d1-bf5d-0000f805f530 start/device/121d8161-866d-4a24-ba58-9058940c0d47 start/rpcinterface/c6b5235a-e413-481d-9ac8-31681b1faaf5 start/rpcinterface/D09BDEB5-6171-4A34-BFE2-06FA82652568:F2ADD560-EB85-4170-82A2-A48E789690CD`
