@@ -6,7 +6,7 @@
 Sure it does, but using OpenSSL add several legal constraint to your project. Import/Export regulation of several governments match complexly with OpenSSL features. Using TomCrypt DES implementation for chips only requiring DES encryption could allow you to distribute your product without OpenSSL in a few efforts (if you only use HID iClass chips for example).
 
 #### How to reinstall Smart Card service?
-In case you accidentally removed SCardSvr service or it is missing, you can restore it using following reg files:
+In case you accidentally removed SCardSvr service on Windows or it is missing, you can restore it using following reg files:
 
 * Windows 7
 
