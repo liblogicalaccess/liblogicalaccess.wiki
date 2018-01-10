@@ -15,8 +15,8 @@ LibLogicalAccess have is own Debian/Ubuntu repository for x86/AMD64 and provide 
 
 OS | Version | Master | Develop
 --- | --- | --- | ---
-Debian | Jessie | stable | unstable
-Ubuntu | Xenial| xenial| xenial-backports
+Debian | Stretch | stable | unstable
+Ubuntu | Zesty | zesty | zesty-backports
 
 Add the repository:
 ```shell
