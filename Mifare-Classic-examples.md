@@ -63,35 +63,25 @@ Then see [[read write data on chip|How-to-Use-Liblogicalaccess#readwrite-data-on
 std::shared_ptr<logicalaccess::MifareKey> mkey(new logicalaccess::MifareKey());
 mkey->fromString("ff ff ff ff ff ff");
 
-mifarecmd->loadKey(0x01, mkey, logicalaccess::KT_KEY_A);
+mifarecmd->loadKey(0x01, logicalaccess::KT_KEY_A, mkey);
 ```
 ## Authenticate
 ```c++
-if (mifarecmd->authenticate(4, 0x01, logicalaccess::KT_KEY_A))
-{
-    std::cout << "Authenticated on block 4 with Key A successfully." << std::endl;
-}
-else
-{
-    std::cout << "Cannot authenticate." << std::endl;
-}
+mifarecmd->authenticate(4, 0x01, logicalaccess::KT_KEY_A);
+std::cout << "Authenticated on block 4 with Key A successfully." << std::endl;
 ```
 ## Write binary
 
 ```c++
-unsigned char data[16];
-memset(data, 0x00, sizeof(data));
+std::vector<unsigned char> data(16, 0x00);
 data[0] = 0x11;       // Doomy value 
 data[15] = 0xff;      // Doomy value 
 
-size_t wlen = mifarecmd->writeBinary(4, data, sizeof(data));
-std::cout << "Successfully wrote " << wlen << " bytes to block 4." << std::endl;
+mifarecmd->updateBinary(4, data);
+std::cout << "Successfully wrote to block 4." << std::endl;
 ```
 ## Read binary
 ```c++
-unsigned char data[16];
-memset(data, 0x00, sizeof(data));
- 
-size_t rlen = mifarecmd->readBinary(4, sizeof(data), data, sizeof(data));
-std::cout << "Successfully read " << rlen << " bytes from block 4." << std::endl;
+std::vector<unsigned char> data = mifarecmd->readBinary(4, 16);
+std::cout << "Successfully read " << data.size() << " bytes from block 4." << std::endl;
 ```
