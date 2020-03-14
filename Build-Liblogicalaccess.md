@@ -3,13 +3,6 @@
 The library is available on Windows and Linux operating systems.
 
 We use [cmake](http://www.cmake.org/) as built system.
-If you want to choose the type of build (**Release** or **Debug**).
-You will have to add at cmake this option:
-(Remember to delete CMakeCache.txt if you already have launch a cmake)
-```shell
-cmake -DCMAKE_BUILD_TYPE=[Release/Debug] -DCMAKE_INSTALL_PREFIX=./install
-```
-This will build all the libraries and move them all to "./install". Otherwise by default the CMakeLists is in Debug.
 
 Be aware about the following dependencies:
   * [openssl](http://www.openssl.org/): cryptographic library
@@ -17,25 +10,41 @@ Be aware about the following dependencies:
 
 The “Basic” sample is a good example on how to use this library (includes, link …). You should get the dependencies and configure the project directories to build it correctly.
 (liblogicalaccess/sample/basic)
-## Debian/Ubuntu Build
-Install build tools and dependencies
-```shell
-sudo apt-get install g++ make cmake libboost1.55-dev libboost-system1.55-dev libboost-filesystem1.55-dev libboost-date-time1.55-dev libboost-chrono1.55-dev libboost-thread1.55-dev libpcsclite-dev libssl-dev pkg-config
+## Linux Build
+To build the library you will need to create a conanfile.txt and a CMakeList.txt inside your project folder.
+example of a conanfile.txt:
+
 ```
-You can go in the folder liblogicalaccess and build it.
-```shell
-cd liblogicalaccess && mkdir build && cd build && cmake -DCMAKE_BUILD_TYPE=[Release/Debug] -DCMAKE_INSTALL_PREFIX=$PWD/install .. && make install
+[requires]
+LogicalAccess/2.1.0@islog/master
+
+[generators]
+cmake
+
+[imports]
+lib, * -> lib
+ ```
+example of a CMakeList.txt:
+
+```
+project(test)
+cmake_minimum_required(VERSION 3.16)
+
+include(${CMAKE_BINARY_DIR}/conanbuildinfo.cmake)
+conan_basic_setup(TARGETS)
+set(CMAKE_CXX_FLAGS "-I /usr/include/PCSC")
+add_executable(test main.cpp)
+target_link_libraries(test PUBLIC CONAN_PKG::LogicalAccess)
+
 ```
 
-To create debian packages, please see [[this page|Debian-Ubuntu-Build-Packages]].
-## Linux Build
-Be aware about the following additional Linux dependencies:
-  * [pcsc-lite](http://pcsclite.alioth.debian.org/): PC/SC layer on linux
-  * libboost >= 1.54
-When you have build the general and Linux dependencies, you will have to move all the includes in the folder liblogicalaccess/packages/include and the librarys on liblogicalaccess/packages/lib. after you will have to go in the folder liblogicalaccess and build.
-```shell
-cd liblogicalaccess && mkdir build && cd build && cmake -DCMAKE_BUILD_TYPE=[Release/Debug] -DCMAKE_INSTALL_PREFIX=$PWD/install .. && make install
+To build your project use the following commands:
 ```
+mkdir build ; cd build ; conan install .. ; cmake build ..
+cmake --build .
+```
+
+
 
 ## Windows Build
 
@@ -60,50 +69,3 @@ Generate[Win32\X64]Solutions-debug.bat //Create the solutions for Debug mode
 Generate[Win32\X64]BasicSolution.bat //Create the solutions for sample code (samples/basic)
 cleancmake.bat //use it to clean the CMakeCache.txt and CMakeFiles folder before switch to another Arch/Build mode.
 ```
-
-
-#### Maven installation
-Download **Maven 3.2.1** from the [Apache Software Foundation website](https://maven.apache.org/).
-Set M2_HOME environment variable to your Maven root directory, and M2 to %M2_HOME%\bin directory.
-Add %M2% to your PATH.
-
-Configure %M2_HOME%\conf\settings.xml file and add the following profile under <profiles> node:
-```xml
-<profile>
-  <id>islog</id>
-  <repositories>
-	  <repository>
-		  <id>releases-external</id>
-		  <name>ISLOG Releases External Repository</name>
-		  <url>http://artifacts.islog.com/repository/releases-external</url>
-		  <releases>
-			  <enabled>true</enabled>
-		  </releases>
-		  <snapshots>
-			  <enabled>false</enabled>
-		  </snapshots>
-	  </repository>
-	  <repository>
-		  <id>rfid-releases</id>
-		  <name>RFID Releases Repository</name>
-		  <url>http://artifacts.islog.com/repository/rfid-releases</url>
-		  <releases>
-			  <enabled>true</enabled>
-		  </releases>
-		  <snapshots>
-			  <enabled>true</enabled>
-		  </snapshots>
-	  </repository>
-  </repositories>
-  <activation>
-	  <activeByDefault>true</activeByDefault>
-  </activation>
-</profile>
-```
-
-Maven requires Java Runtime to run. If you don't have it yet, please install the JRE and be sure JAVA_HOME environment variable is defined.
-
-Then open a command prompt and run **mvn install** to download/install dependencies, build and make a local x86/x64 release.
-#### Build dependencies
-On Windows, you shouldn't have to do that as we already provide dependencies on a Maven repository.
-But you could want to change dependencies version quicker that what we provide in the repository.
