@@ -10,7 +10,7 @@ You can find the supported hardware list details on [[this page|Supported-hardwa
 
 Follow this [[installation instructions|Install-LibLogicalAccess]]
 
-## Build LibLogicalAccess
+## Build with LibLogicalAccess
 
 Follow this [[build instructions|Build-Liblogicalaccess]]
 
