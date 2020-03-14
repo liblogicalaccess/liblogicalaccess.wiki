@@ -1,6 +1,6 @@
 ## General note
 
-The library is available on Windows and Linux operating systems and uses conan (https://conan.io/) to manage its dependencies .
+The library is available on Windows and Linux operating systems and uses [conan](https://conan.io/) to manage its dependencies .
 
 Be aware about the following dependencies:
   * [openssl](http://www.openssl.org/): cryptographic library
