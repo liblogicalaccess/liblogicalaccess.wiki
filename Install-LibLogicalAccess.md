@@ -1,6 +1,6 @@
 ## General note
 
-The library is available on Windows and Linux operating systems.
+The library is available on Windows and Linux operating systems and uses conan (https://conan.io/) to manage its dependencies .
 
 Be aware about the following dependencies:
   * [openssl](http://www.openssl.org/): cryptographic library
@@ -11,43 +11,27 @@ The “Basic” sample is a good example on how to use this library (includes, l
 
 ## Debian/Ubuntu Installation
 
-LibLogicalAccess have is own Debian/Ubuntu repository for x86/AMD64 and provide stable release and snapshot.
+Install conan using pip:
 
-OS | Version | Master | Develop
---- | --- | --- | ---
-Debian | Stretch | stable | unstable
-Ubuntu | Zesty | zesty | zesty-backports
-
-Add the repository:
 ```shell
-sudo apt-get install curl
-echo "deb http://debian.islog.com/ ${REPOSITORY_NAME} main" | sudo tee -a /etc/apt/sources.list.d/liblogicalaccess.list
-sudo curl http://debian.islog.com/debian-islog-com-keyring.key | sudo apt-key add -
-sudo apt-get update
+sudo apt-get install pip
+pip install conan
 ```
 
-If you only want to run a application that use liblogicalaccess, you will only need to install **liblogicalaccess** package.
-```shell
-sudo apt-get install liblogicalaccess
-```
+Clone the repository and install the library using these commands:
 
-In case that you want to developpe with liblogicalaccess, you will have to install the package **liblogicalaccess-dev** (it containe the headers of the libraries).
 ```shell
-sudo apt-get install liblogicalaccess-dev
+https://github.com/islog/liblogicalaccess.git
+cd liblogicalaccess
+mkdir build ; cd build ; conan install .. ; conan create ..
 ```
+If this doesn't work it is probably because the dependencies of the library are not built.
+To build them use "conan create .. --build Name"
+example for boost:
 
-Example of building an application who link with logicalaccess:
 ```shell
-g++ main.cpp -llogicalaccess -std=c++11 -DUNIX
+conan create .. --build boost
 ```
-
-If you want to debug your application you will need the **liblogicalaccess-dbg** package that contains all the libraries symbols.
-```shell
-sudo apt-get install liblogicalaccess-dbg
-```
-If you don't know yet how to debug in linux, I redirect you to the [documentation of GNU Project Debugger](https://www.gnu.org/software/gdb/documentation/).
-
-You are also able to download manually the [release](http://debian.islog.com/release/) and [snapshot](http://debian.islog.com/snapshot/).
 
 ## Windows Installation
 
