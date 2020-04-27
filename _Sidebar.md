@@ -16,7 +16,6 @@ Examples:
 
 * Reader:
  * [[HID Omnikey readers (PC/SC)|HID Omnikey readers (PC/SC) examples]]
- * [[STid STR readers|STid STR readers examples]]
  * [[OSDP v2|OSDP v2 examples]]
 
 FAQ:
