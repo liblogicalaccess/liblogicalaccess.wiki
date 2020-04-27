@@ -21,7 +21,7 @@ pip install conan
 Clone the repository and install the library using these commands:
 
 ```shell
-https://github.com/islog/liblogicalaccess.git
+git clone https://github.com/islog/liblogicalaccess.git
 cd liblogicalaccess
 mkdir build ; cd build ; conan install .. ; conan create ..
 ```
