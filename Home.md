@@ -16,7 +16,7 @@ Follow this [[build instructions|Build-Liblogicalaccess]]
 
 ## Documentation
 
-The generated doxygen API documentation is available [here](http://islog.github.io/liblogicalaccess/doc/master/html/index.html).
+The generated doxygen API documentation is available [here](https://liblogicalaccess.com/doc/master/html/index.html).
 
 * [[Abstraction layer description|Abstraction layer description]]
 * [[How it work ? Why so many plugins ?|How-it-work---Why-so-many-plugins]]
@@ -48,22 +48,20 @@ Any question about the library? [[Contact|Contribute-&-Contact]]
 If you have a problem or a idea to propose, feel free to [[contact us|Contribute-&-Contact]].
 ## Common questions
 #### Is it free?
- * C++: yes, totally. You have to **respect the license terms**.
- * Other language: a license use has to be [purchased from ISLOG](http://www.islog.com/en/contact/) for your company.
+yes, totally. You have to **respect the license terms**.
 
 #### What is the license of this library?
- * C++: LGPL
- * Other language: ISLOG LibLogicalAccess License
+LGPL
 
 #### Is it Open Source?
-Yes, this C++ library is open source.
+Yes
 
 Because of a few legal issues, we had to do some architectural review to match licenses and NDA from several hardware companies. LibLogicalAccess C++ code is completely open, but some dynamic plug-ins not provided with official releases, like HID iClass chips, are closed source. No choices.
 
 #### Who we are?
-The project has grown as an internal RFID library on ISLOG company for products targeting the access control industry. As it became mature, it was split into an independent public project available to the community. Today, it is still mainly maintained by ISLOG as it is an important product component.
+We used to be three main contributors working on the same company, ISLOG: Maxime C., Adrien J., Arnaud K. ...
 
-To be less company oriented and more individual, we are three main contributors working at ISLOG: Maxime C., Adrien J., Arnaud K. ...
+The project has grown significantly thanks mainly to ISLOG adoption of this library into its products targeting the access control industry.
 
 #### Why another RFID library?
 Well, this question didn't exists when this library was created as it was before most current available libraries dealing with RFID. But we make a difference ; a good or a bad one, it depends what you are looking for ;)
@@ -74,16 +72,16 @@ Well, this question didn't exists when this library was created as it was before
 * Windows, Linux & Mac OS compliant, 32-bit and 64-bit.
 * 
 * not dependent to a hardware company
-* created in 2005, it was completely review in 2008 to add generic abstraction, it is still highly maintained in 2015
+* created in 2005, it was completely review in 2008 to add generic abstraction, it is still highly maintained in 2023
 * support several worldwide used access control RFID technologies
 * it doesn't have any goal to manage modulation, collision … That's the purpose of drivers or other libraries like libnfc. This library is one level above this stuff.
 
 ##### LibLogicalAccess and LibNFC
 LibLogicalAccess is not limited to NFC neither ISO 14443. On [LibNFC](https://github.com/nfc-tools/libnfc) world, LibLogicalAccess can be compared to [LibFreefare](https://github.com/nfc-tools/libfreefare) which is a layer above LibNFC.
-Since 2015, we also provide a plug-in which use LibNFC as a reader technology for LibLogicalAccess. See [liblogicalacccess-libnfc](https://github.com/islog/liblogicalaccess-libnfc) project.
+Since 2015, we also provide a plug-in which use LibNFC as a reader technology for LibLogicalAccess. See [liblogicalacccess-libnfc](https://github.com/liblogicalaccess/liblogicalaccess-libnfc) project.
 
 ##### LibLogicalAccess and OpenSC
 LibLogicalAccess doesn't have any attempt to support PKCS#11 neither PKCS#15 standards for smart cards (even contactless smart card). [OpenSC](https://github.com/OpenSC/OpenSC) does that well today and you should take a look on this project if this is your attempt.
 
 #### Why that name?
-That's an easy one. The project came from ISLOG company which at the beginning was only specialized in logical access solution. It textually means “Library for Logical Access”. But it's restrictive as logical access is only one use case of the library. Again historical reason. librfid name is already overused on the web and we found LibLogicalAccess name cool enough to keep it. Maybe it's just not good enough for marketing…
+That's an easy one. We used to work at ISLOG company which at the beginning was only specialized in logical access solution. It textually means “Library for Logical Access”. But it's restrictive as logical access is only one use case of the library. Again historical reason. librfid name is already overused on the web and we found LibLogicalAccess name cool enough to keep it. Maybe it's just not good enough for marketing ;)…
