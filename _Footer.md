@@ -1,2 +1,2 @@
-*LibLogicalAccess - The RFID library**  
+**LibLogicalAccess - The RFID library**
 [liblogicalaccess.com](https://liblogicalaccess.com)
