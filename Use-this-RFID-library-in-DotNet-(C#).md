@@ -1,5 +1,6 @@
 #### License and download
-LibLogicalAccess .NET component is distributed under the commercial *ISLOG LibLogicalAccess License*, which has to be purchased by each company or individual. We love open source ; such project can request a free license. In any case, [contact us](http://www.islog.com/en/contact/) to order a license or for more information.
+LibLogicalAccessNet component is automatically generated from [liblogicalaccess-swig](https://github.com/liblogicalaccess/liblogicalaccess-swig) project.
+You can use the public Nuget Package [LibLogicalAccessNetCE](https://www.nuget.org/packages/LibLogicalAccessNetCE) or rebuild it by yourself.
 
 #### Examples
 
