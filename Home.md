@@ -44,8 +44,6 @@ Use this SDK in other languages on Windows:
  * [[DotNet (C#)|Use-this-RFID-library-in-DotNet-(C#)]]
  * [[Delphi|Use-this-RFID-library-in-Delphi]]
 
-Any question about the library? [[Contact|Contribute-&-Contact]]
-If you have a problem or a idea to propose, feel free to [[contact us|Contribute-&-Contact]].
 ## Common questions
 #### Is it free?
 yes, totally. You have to **respect the license terms**.
