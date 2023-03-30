@@ -1,6 +1,6 @@
 ## Introduction
 
-Welcome to the **LibLogicalAccess** project web page, an open source **RFID library** developed in **C++** for **Linux / Windows**, also available on **C#**, Delphi… for who is using the Microsoft operating system.
+Welcome to the **LibLogicalAccess** project web page, an open source **RFID library** developed in **C++** for **Linux / Windows**, also available on **C#** for who is using the Microsoft operating system.
 ## Supported hardware
 
 LibLogicalAccess library provides low level commands access and high level generic abstraction for several chip and reader (**PC/SC** readers like OMNIKEY, STid readers …) of the market on 125Khz (**EM4102, HID Prox** …), 13.56Mhz ISO14443 / ISO15693 (**Mifare Classic, Mifare DESFire Legacy/EV1/EV2, HID iClass** …) and 433Mhz frequencies.
@@ -34,7 +34,7 @@ Examples:
 
 * Reader:
  * [[HID Omnikey readers (PC/SC)|HID Omnikey readers (PC/SC) examples]]
- * [[STid STR readers|STid STR readers examples]]
+ * [[STid STR readers|STid STR (SSCP) readers examples]]
 
 FAQ:
  * [[User|Frequent-issues-and-questions]]
@@ -42,7 +42,6 @@ FAQ:
 
 Use this SDK in other languages on Windows:
  * [[DotNet (C#)|Use-this-RFID-library-in-DotNet-(C#)]]
- * [[Delphi|Use-this-RFID-library-in-Delphi]]
 
 ## Common questions
 #### Is it free?
