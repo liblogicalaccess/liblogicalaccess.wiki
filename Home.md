@@ -34,7 +34,7 @@ Examples:
 
 * Reader:
  * [[HID Omnikey readers (PC/SC)|HID Omnikey readers (PC/SC) examples]]
- * [[STid STR readers|STid STR (SSCP) readers examples]]
+ * [[STid STR (SSCP) readers|STid STR (SSCP) readers examples]]
 
 FAQ:
  * [[User|Frequent-issues-and-questions]]
