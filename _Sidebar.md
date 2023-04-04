@@ -24,4 +24,3 @@ FAQ:
 
 Use this SDK in other languages on Windows:
 * [[DotNet (C#)|Use-this-RFID-library-in-DotNet-(C#)]]
-* [[Delphi|Use-this-RFID-library-in-Delphi]]
