@@ -18,7 +18,7 @@ On Linux, link with ''libProxCards.so''.
 ```c++
 std::shared_ptr<logicalaccess::ProxChip> proxChip = std::dynamic_pointer_cast<logicalaccess::ProxChip>(chip);
 
-if (mifareChip)
+if (proxChip)
 {
     std::shared_ptr<logicalaccess::ProxCardProvider> proxcp = mifareChip->getProxCardProvider();
     if (proxcp)
