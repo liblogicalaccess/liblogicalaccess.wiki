@@ -1,63 +1,46 @@
+What can be done depends on the card and on the reader. Some only give the identifier of the card.
+
 ## Readers
-Reader | Manufacturer | Storage card service
---- | --- | --- |
-Omnikey 5x25 | HID Global | |
-Omnikey 5x21 | HID Global | X |
-Omnikey 6x21 | HID Global | X |
-Omnikey 5x27 | HID Global | X |
-Prox'N'Roll | SpringCard | X |
-SDI010 | SCM | X |
-SCL011 | SCM | X |
-SCL3711 | SCM | X |
-CLOUD 4700 F | Identive | X |
-ST-1200-C3R | Cherry | X |
-RC-S380 | Sony | X |
- ??? | Gemalto | X |
-ACR122 | ACS | X |
-R502B with (C9 & C10) | Feitian | X |
-SmartID (S10) | HID Global | X |
-STR | STid | X |
-AxessTMC 13Mhz | AxessTMC |
-AxessTMC Legic | AxessTMC |
-Admitto 10x | Phg |
-PCR300MU | Promag |
-RDL5 RFID Mouse | Deister |
-SCIBT 13 | ELA |
-pcProx 82 Series | RFIDeas |
-TouchSecure | IdOnDemand |
-3.25 desktop reader | Gunnebo |
-Keyboard | - |
-Rpleth | ISLOG |
 
-## Chips
+| Plugin | Readers |
+|---|---|
+| `PCSC` | All the PC/SC readers |
+| `OSDP` | OSDP readers, on a serial port |
+| `STidSTR` | STid readers, with the SSCP protocol |
+| `Elatec` | Elatec readers |
+| `Deister` | Deister readers, such as the RDL5 |
+| `Gunnebo` | Gunnebo readers, such as the 3.25 desktop reader |
+| `OK5553` | OK5553 readers |
+| `RFIDeas` | RF IDeas readers, such as the pcProx 82 series. Windows only. |
+| `Keyboard` | Readers that act as a keyboard. Windows only. |
+| `LibUSB` | USB devices, with libusb. Not built by default. |
 
-Chip | < 125Khz | 125Khz | 13.56Mhz | 433Mhz | Storage card service
---- | --- | --- | --- | --- | --- |
-HID Prox | | X | | | |
-EM 4102 | | X | | |
-Deister | | X | | |
-Indala | | X | | |
-Pyramid | | X | | |
-HiTag | | X | | |
-HID iClass | | | X | | X |
-Mifare Classic | | | X | | X |
-Mifare DESFire | | | X | | X |
-Mifare DESFire EV1 | | | X | | X |
-Mifare DESFire EV2 | | | X | | X |
-Mifare SAM AV1 | | | X | | X |
-Mifare SAM AV2 | | | X | | X |
-Tag-It | | | X | | X |
-iCode | | | X | | X |
-Mifare UltraLight | | | X | | X |
-Mifare UltraLight C | | | X | | X |
-Mifare Plus (partial) | | | X | | X |
-STM LRI 512 | | | X | |
-Infineon My-D | | | X | |
-NTAG203 | | | X | | X |
-NTAG213C | | | X | | X |
-Topaz 512 | | | X | |
-Sony FeliCa Lite-S | | | X | |
-EM 4135 (partial) | | | X | |
-Legic Advant (partial) | | | X | |
-Legic Prime | | | X | |
-ELA IDF1034 | | | | X |
+Any PC/SC reader can be used, but its commands to access the memory of the cards can be different. These ones were used with the library: HID Omnikey (5x21, 6x21, 5x25, 5x27), SpringCard Prox'N'Roll, ACS ACR122 and ACR1222L, Identiv/SCM (SDI010, SCL011, SCL3711, CLOUD 4700 F), Cherry ST-1200, Sony RC-S380, Feitian R502.
+
+## Cards
+
+*Storage* means that the memory can be used with `StorageCardService`. The other cards only have their identifier, or their own commands.
+
+| Card | Frequency | Storage |
+|---|---|---|
+| MIFARE Classic | 13.56 MHz | Yes |
+| MIFARE Plus (partial) | 13.56 MHz | Yes |
+| MIFARE Ultralight, Ultralight C, Ultralight EV1 | 13.56 MHz | Yes |
+| MIFARE DESFire, DESFire EV1, EV2, EV3 | 13.56 MHz | Yes |
+| MIFARE DUOX | 13.56 MHz | Yes |
+| MIFARE SAM AV1, AV2, AV3 | Contact | |
+| NTAG21x | 13.56 MHz | Yes |
+| FeliCa, FeliCa Lite, Lite-S | 13.56 MHz | Yes |
+| ISO 15693, ICODE 2, Tag-it, ST25, LRI 512, my-d | 13.56 MHz | Yes |
+| ISO 7816, CPS3, TWIC, electronic passports | Contact, 13.56 MHz | Yes |
+| Topaz | 13.56 MHz | Yes |
+| HID Seos | 13.56 MHz | |
+| YubiKey | 13.56 MHz | |
+| LEGIC Prime | 13.56 MHz | |
+| SmartFrame | 13.56 MHz | |
+| EM4135 | 13.56 MHz | |
+| EM4102 | 125 kHz | |
+| HID Prox | 125 kHz | |
+| Indala | 125 kHz | |
+
+HID iClass needs a [[separate plugin|Private-plugins]].

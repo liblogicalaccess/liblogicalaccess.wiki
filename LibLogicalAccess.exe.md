@@ -1,6 +1,4 @@
-The Windows Installer which install and register LibLogicalAccess library and all dependencies as a COM component. Files are installed in 32-bit and 64-bit under %ProgramFiles%\Common Files\ISLOG\LibLogicalAccess with a new sub-directory for each version.
+Windows files are in the [releases](https://github.com/liblogicalaccess/liblogicalaccess/releases).
 
-This component must be installed on development machine if you are using C# controls on Visual Studio.
-This component must be installed on end-user machine if you are using the C# wrapper or controls into your application. 
-
-[Download](https://github.com/islog/liblogicalaccess/releases)
+* In C++, use the [Conan package](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/building.md).
+* In C#, use the [[NuGet package|Use-this-RFID-library-in-DotNet-(C#)]].

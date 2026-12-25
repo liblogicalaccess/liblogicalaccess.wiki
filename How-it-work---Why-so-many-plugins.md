@@ -1,10 +1,12 @@
-LibLogicalAccess provide the possibilty to only embed the necessary plugins.
-Every Reader and Cards are plugins/dynamic library. The LibraryManager use specific "PluginFolders" from "liblogicalaccess.config" to get them.
+The support of each reader and card is in a plugin: a shared library, loaded at runtime. You only distribute the ones that you need.
 
-The core ask the DynamicLibrary what kind of Readers plugins are availables and their providers.
-The provider selected (Normally the one for your hardware), create a ReaderUnit.
-At his turn, the ReaderUnit are going to get from DynamicLibrary the cards available and create the specific card type from the ATR.
+1. `LibraryManager` looks for the plugins in the [plugin folders](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/getting-started.md#settings-and-logs).
+2. You ask it for a `ReaderProvider`, such as `PCSC`. It comes from the plugin of these readers.
+3. The provider creates a `ReaderUnit`: a reader.
+4. When a card is inserted, the reader finds its type, and creates the `Chip` from the plugin of this card.
 
-![](https://github.com/islog/liblogicalaccess/wiki/workflow-plugins.png)
+[[workflow-plugins.png]]
 
-Be careful: Some plugins are linked with other plugins. So you may have to add several plugins to make it work.
+Some plugins need other ones. For instance, the PC/SC one needs the ISO 7816 one, and the ones of several cards.
+
+To write one, see [[Write your own plugin|How-to-Use-Liblogicalaccess#write-your-own-plugin]].

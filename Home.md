@@ -1,84 +1,38 @@
-## Introduction
+**LibLogicalAccess** is an open source **C++** library to use RFID and NFC cards, on Windows and Linux. It is also available for **C#**.
 
-Welcome to the **LibLogicalAccess** project web page, an open source **RFID library** developed in **C++** for **Linux / Windows**, also available on **C#** for who is using the Microsoft operating system.
-## Supported hardware
-
-LibLogicalAccess library provides low level commands access and high level generic abstraction for several chip and reader (**PC/SC** readers like OMNIKEY, STid readers …) of the market on 125Khz (**EM4102, HID Prox** …), 13.56Mhz ISO14443 / ISO15693 (**Mifare Classic, Mifare DESFire Legacy/EV1/EV2, HID iClass** …) and 433Mhz frequencies.
-
-You can find the supported hardware list details on [[this page|Supported-hardware]].
-## Install LibLogicalAccess
-
-Follow this [[installation instructions|Install-LibLogicalAccess]]
-
-## Build with LibLogicalAccess
-
-Follow this [[build instructions|Build-Liblogicalaccess]]
+It is one level above the reader drivers: it gives the commands of the cards, and services that work the same way whatever the card and the reader are.
 
 ## Documentation
 
-The generated doxygen API documentation is available [here](https://liblogicalaccess.com/doc/master/html/index.html).
+The guides are in the repository, with the code:
 
-* [[Abstraction layer description|Abstraction layer description]]
-* [[How it work ? Why so many plugins ?|How-it-work---Why-so-many-plugins]]
+* [Getting started](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/getting-started.md): add the library to a project, read and write cards
+* [Building](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/building.md): requirements, commands and options
+* [Key storage](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/key-storage.md): keep the keys in a SAM, an HSM (PKCS#11) or a TPM
+* [API reference](https://liblogicalaccess.com/doc/master/html/index.html)
 
-Examples:
-* [[Quick How To (C++)|How-to-Use-Liblogicalaccess]]
-* Chip:
- * [[Mifare Classic|Mifare Classic examples]]
- * [[Mifare DESFire|Mifare DESFire examples]]
- * [[Mifare DESFire EV1|Mifare DESFire EV1 examples]]
- * [[Mifare DESFire EV2|Mifare DESFire EV2 examples]]
- * [[Mifare SAM (Secure Access Modules)|MIFARE-SAM-AV1-AV2-examples]]
- * [[HID iClass|HID iClass examples]]
- * [[HID Prox|HID Prox examples]]
+This wiki completes them:
 
-* Reader:
- * [[HID Omnikey readers (PC/SC)|HID Omnikey readers (PC/SC) examples]]
- * [[STid STR (SSCP) readers|STid STR (SSCP) readers examples]]
-
-FAQ:
- * [[User|Frequent-issues-and-questions]]
- * [[LibLogicalAccess developers|Frequent-issues-and-questions-of-LibLogicalAccess-developers]]
-
-Use this SDK in other languages on Windows:
- * [[DotNet (C#)|Use-this-RFID-library-in-DotNet-(C#)]]
+* [[Supported hardware|Supported-hardware]]
+* [[How the plugins work|How-it-work---Why-so-many-plugins]], and [[the main classes|Abstraction-layer-description]]
+* [[More C++ examples|How-to-Use-Liblogicalaccess]]: saved configurations, your own plugin
+* Cards: [[Mifare Classic|Mifare-Classic-examples]], [[Mifare DESFire|Mifare-DESFire-examples]], [[Mifare SAM|MIFARE-SAM-AV1-AV2-examples]], [[HID Prox|HID-Prox-examples]], [[HID iClass|HID-iClass-examples]]
+* Readers: [[HID Omnikey|HID-Omnikey-readers-(PC-SC)-examples]], [[OSDP|OSDP-v2-examples]], [[libnfc|NFC-Reader]]
+* [[Use the library in C#|Use-this-RFID-library-in-DotNet-(C#)]]
+* [[Frequent questions|Frequent-issues-and-questions]]
 
 ## Common questions
+
 #### Is it free?
-yes, totally. You have to **respect the license terms**.
+Yes. The library is open source, under the LGPL: you have to respect the terms of this license.
 
-#### What is the license of this library?
-LGPL
+Some manufacturers don't allow their technology to be open source. The support of HID iClass is then in a [[separate plugin|Private-plugins]].
 
-#### Is it Open Source?
-Yes
+#### What is the difference with libnfc?
+[libnfc](https://github.com/nfc-tools/libnfc) communicates with NFC readers. LibLogicalAccess is a layer above, and is not limited to NFC. It can be compared to [libfreefare](https://github.com/nfc-tools/libfreefare). A [[plugin|NFC-Reader]] uses libnfc as a reader.
 
-Because of a few legal issues, we had to do some architectural review to match licenses and NDA from several hardware companies. LibLogicalAccess C++ code is completely open, but some dynamic plug-ins not provided with official releases, like HID iClass chips, are closed source. No choices.
-
-#### Who we are?
-We used to be three main contributors working on the same company, ISLOG: Maxime C., Adrien J., Arnaud K. ...
-
-The project has grown significantly thanks mainly to ISLOG adoption of this library into its products targeting the access control industry.
-
-#### Why another RFID library?
-Well, this question didn't exists when this library was created as it was before most current available libraries dealing with RFID. But we make a difference ; a good or a bad one, it depends what you are looking for ;)
-
-* the library is totally developed in C++. It is not a C library that you can build on your C++ project. It is a C++ library!
-* some projects require native library because they have to run close to the system or for performance reason, it's why C++ is a respectable choice over python, java or other languages.
-* can also be use on C#, Delphi, VB…
-* Windows, Linux & Mac OS compliant, 32-bit and 64-bit.
-* 
-* not dependent to a hardware company
-* created in 2005, it was completely review in 2008 to add generic abstraction, it is still highly maintained in 2023
-* support several worldwide used access control RFID technologies
-* it doesn't have any goal to manage modulation, collision … That's the purpose of drivers or other libraries like libnfc. This library is one level above this stuff.
-
-##### LibLogicalAccess and LibNFC
-LibLogicalAccess is not limited to NFC neither ISO 14443. On [LibNFC](https://github.com/nfc-tools/libnfc) world, LibLogicalAccess can be compared to [LibFreefare](https://github.com/nfc-tools/libfreefare) which is a layer above LibNFC.
-Since 2015, we also provide a plug-in which use LibNFC as a reader technology for LibLogicalAccess. See [liblogicalacccess-libnfc](https://github.com/liblogicalaccess/liblogicalaccess-libnfc) project.
-
-##### LibLogicalAccess and OpenSC
-LibLogicalAccess doesn't have any attempt to support PKCS#11 neither PKCS#15 standards for smart cards (even contactless smart card). [OpenSC](https://github.com/OpenSC/OpenSC) does that well today and you should take a look on this project if this is your attempt.
+#### What is the difference with OpenSC?
+[OpenSC](https://github.com/OpenSC/OpenSC) makes smart cards available through PKCS#11. LibLogicalAccess doesn't: it only uses PKCS#11 to [keep its keys in a token](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/key-storage.md#pkcs11-key-storage), such as an HSM.
 
 #### Why that name?
-That's an easy one. We used to work at ISLOG company which at the beginning was only specialized in logical access solution. It textually means “Library for Logical Access”. But it's restrictive as logical access is only one use case of the library. Again historical reason. librfid name is already overused on the web and we found LibLogicalAccess name cool enough to keep it. Maybe it's just not good enough for marketing ;)…
+It means "Library for Logical Access", which was its first use. The project was created in 2005 at ISLOG.

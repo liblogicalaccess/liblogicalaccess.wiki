@@ -1,2 +1,1 @@
-NXP DESFireEV2 MF3Dx2 ISO7816 has been implemented with full features and Secure Messaging
-See https://github.com/islog/liblogicalaccess/issues/3
+The DESFire EV2 is supported, including its secure messaging. It has the commands of the EV1, and the ones of `DESFireEV2Commands`: see [[Mifare DESFire examples|Mifare-DESFire-examples]].

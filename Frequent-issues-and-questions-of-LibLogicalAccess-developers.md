@@ -1,12 +1,11 @@
-#### How to increment the library version ?
-  * Edit ''/pom.xml'' file and change ''project.version'' node to the new version
-  * Edit ''/documentations/pom.xml'' file and change ''project.version'' node to the new version
+#### How to change the version of the library?
+Change `version` in [conanfile.py](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/conanfile.py).
 
-#### Why using TomCrypt and OpenSSL? Does not OpenSSL could replace all TomCrypt implementation?
-Sure it does, but using OpenSSL add several legal constraint to your project. Import/Export regulation of several governments match complexly with OpenSSL features. Using TomCrypt DES implementation for chips only requiring DES encryption could allow you to distribute your product without OpenSSL in a few efforts (if you only use HID iClass chips for example).
+#### How to build and test it?
+See [Building](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/building.md#work-on-the-library).
 
 #### How to reinstall Smart Card service?
-In case you accidentally removed SCardSvr service on Windows or it is missing, you can restore it using following reg files:
+If the SCardSvr service is missing on Windows, you can restore it with these files. Save your registry before.
 
 * Windows 7
 

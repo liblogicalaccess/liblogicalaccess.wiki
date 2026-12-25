@@ -1,5 +1,3 @@
-#### Report bugs
-We use GitHub Issues as tracking system for this project. If you have bug to reports or feature request, please create a new issue.
+Report bugs and ask questions in the [issues](https://github.com/liblogicalaccess/liblogicalaccess/issues).
 
-#### Say your point
-You can also contact us through ISLOG company [website](http://www.islog.com/en/contact/). Please be aware that no support will be provided that way.
+Pull requests are welcome, on the `develop` branch.

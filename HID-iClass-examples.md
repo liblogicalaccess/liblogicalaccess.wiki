@@ -1,8 +1,10 @@
-Found bellow some code examples on how to use HID iClass chip functionality with this sdk.\\
-All examples assume you already have a valid chip object. Please see [[How to Use Liblogicalaccess|How-to-Use-Liblogicalaccess]] first.
+> The support of HID iClass is in a [[separate plugin, which is not open source|Private-plugins]]. These examples were not checked with its current version.
+
+Below are some code examples on how to use HID iClass chip functionality with this sdk.  
+All examples assume you already have a valid chip object. Please see [Getting started](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/getting-started.md#read-the-identifier-of-a-card) first.
 
 ## Configure your project
-Using specific chip functionality means you cannot use the generic abstraction layer / plug-in architecture provided by the core library to achieve your goal.\\
+Using specific chip functionality means you cannot use the generic abstraction layer / plug-in architecture provided by the core library to achieve your goal.  
 Your project has to include HID iClass plug-in headers and link with it directly.
 
 Add the following include to your code file:
@@ -10,7 +12,7 @@ Add the following include to your code file:
 #include <iclass/hidiclasschip.hpp>
 ```
 
-On Windows, link with ''iClassCards.lib''.\\
+On Windows, link with ''iClassCards.lib''.  
 On Linux, link with ''libiClassCards.so''.
 ## Examples
 
@@ -40,7 +42,7 @@ else
 ```
 ## Read / Write data using the generic way
 
-All chip memory can be addressed on a generic way using Location and Access Information.\\
+All chip memory can be addressed on a generic way using Location and Access Information.  
 It is recommended to use this method as it do all required stuff (key loading, authentication, data alignment ...).
 
 ```c++
@@ -63,9 +65,9 @@ iaiToWrite->zoneAreaKey->fromString("aa aa aa aa aa aa aa aa");
 aiToWrite = iaiToWrite;
 ```
 
-Then see [[read write data on chip|How-to-Use-Liblogicalaccess#readwrite-data-on-the-chip]] to learn how to use it.
+Then use them with `StorageCardService`: see [read and write data](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/getting-started.md#read-and-write-data).
 ## Read the access control identifier
-See [[read access control format|How-to-Use-Liblogicalaccess#read-access-control-format]] for an example with Wiegand 26 (H10301) format.
+See [access control formats](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/getting-started.md#access-control-formats) for an example with Wiegand 26 (H10301) format.
 
 ## Write an access control identifier
 Only HID Global and there internal solutions are allowed to encode HID iClass chips.

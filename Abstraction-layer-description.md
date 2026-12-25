@@ -30,24 +30,20 @@ Container for a ReaderProvider and a ReaderUnit instance. This class is not spec
 #### Chip
 Represent a chip object currently inserted on the reader. Provides getters to other chip's layer.
 
-#### Profile
-'Profile' like 'usage profile'. It separates specific chip use from generic features. Only few chips provide a Profile as it only has meaning on at least secure memory chips (HID iClass, Mifare...), and most of the time it is only used as a key container.
-
-
 #### Commands
 Low level interface to chip functionality.
 
 #### Location
-Define where to perform a CardProvider action.
+Define where the data is on the card, for the services.
 
 #### AccessInfo
-Define access information to perform a CardProvider action.
+Define the keys and the access rights, for the services.
 
 #### Key
 Use for chip authentication and other cryptography operations. Inherited to add chip specific checks (length, ...).
 
 #### KeyStorage
-Indicate where is stored key value (computer memory, reader memory, ...).
+Indicate where is stored key value (computer memory, reader memory, SAM, HSM, TPM).
 
 #### ReaderCardAdapter
 

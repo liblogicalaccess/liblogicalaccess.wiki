@@ -1,39 +1,11 @@
-## What is MIFARE SAM (Secure Access Modules)?
-SAM is a Hardware Security Module, it offer a secure storage and communication with MIFARE Cards.
+A MIFARE SAM (Secure Access Module) is a secure component, usually in the format of a SIM card. It keeps the keys, and does the cryptography of the cards: the keys never have to be in the computer.
 
-## What it does ?
-The SAM stores the read/write Mifare key into his highly secure memory and will make the entire authentication with the Cards.   
-   
-Like that the Mifare key will be hidden from people with bad intentions.   
-Warning: It means that if you forget the Mifare Key, the SAM is not able to give you back the Mifare Key.   
-   
-The SAM is also able to put a usage counter into a specified Key. After the usage counter totally used, the key is disable automatically.   
-   
-It has an 'X' features that are able to totally manage authentication directly with the DESFire (it needs reader compatible with 'X' features).
-### Logicalacces and SAM:
-**Card compatible:**   
-AV1 (SAM Version 1): MIFARE Ultralight, MIFARE 1k and 4k, MIFARE DESFire, MIFARE DESFire EV1.   
-AV2 (SAM Version 2): MIFARE DESFire, MIFARE DESFire EV1, MIFARE Ultralight C, MIFARE Plus.   
+A key can't be read from the SAM: keep a copy of it in a safe place.
 
-**SAM Supported now:**   
-NXP MIFARE SAM AV1 or SAM AV2:   
-P5DF081X0/T1AD2060    
-P5DF081X0/T1AD2060S   
-P5DF081HN/T1AD2060   
-P5DF081UA/T1AD2060   
-P5DF081X0/T1AR1070   
-P5DF081X0/T1AR1070S   
-P5DF081HN/T1AR1070   
-P5DF081UA/T1AR1070   
+The library supports the SAM AV1, AV2 and AV3, in a PC/SC reader. To use one, see [SAM key storage](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/documentations/key-storage.md#sam-key-storage) in the repository.
 
-**Current Chip who support SAM now:**   
-DESFire (DES)   
-DESFireEV1 (DES, AES, 3K3DES)   
+Complete examples are in the samples. Use a test SAM and a test card: some of them erase the card, or replace keys.
 
-**Current Reader who support SAM now:**   
-PCSC/ISO7816
-
-**TODO:**   
-* Modify dumpSession AV1 to send encrypted sessionkey not plain as now.   
-* Implement SAM in more MIFARE Reader.   
-* Test and Fix 3K3DES (chankeyEntry don't send the good structure, ...)
+* [basic_desfire_sam.cpp](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/samples/basic/basic_desfire_sam.cpp): use a DESFire card with the keys of a SAM
+* [basic_samkeyentry.cpp](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/samples/basic/basic_samkeyentry.cpp): read the key entries of a SAM
+* [basic_sam_pki.cpp](https://github.com/liblogicalaccess/liblogicalaccess/blob/develop/samples/basic/basic_sam_pki.cpp): use RSA and ECC keys in a SAM AV3
